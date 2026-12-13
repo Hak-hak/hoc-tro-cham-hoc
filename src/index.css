@@ -1,0 +1,366 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Quicksand", ui-rounded, system-ui, -apple-system, sans-serif;
+  --color-cobalt-deep: #0f2e7a;
+  --color-cobalt: #1640a6;
+  --color-cobalt-bright: #2563eb;
+  --color-cobalt-soft: #eef4ff;
+  --color-paper: #ffffff;
+}
+
+@layer base {
+  html {
+    font-family: "Quicksand", ui-rounded, system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    background-color: #f8faff;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: #f8faff;
+    overflow-x: hidden;
+  }
+
+  button:not(:disabled),
+  a[href],
+  select,
+  summary {
+    cursor: pointer;
+  }
+}
+
+/* Crisp white sketchnote paper with subtle cobalt dot grid */
+.paper-canvas {
+  background-color: #f8faff;
+  background-image:
+    radial-gradient(rgba(15, 46, 122, 0.085) 1px, transparent 1px),
+    radial-gradient(rgba(37, 99, 235, 0.05) 1px, transparent 1px);
+  background-size: 26px 26px;
+  background-position: 0 0, 13px 13px;
+}
+
+/* Smooth luminous cobalt-sapphire-sky gradient transition */
+@keyframes rainbowFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.rainbow-vivid {
+  background: linear-gradient(
+    90deg,
+    #0a1f5c 0%,
+    #1640a6 22%,
+    #2563eb 45%,
+    #0ea5e9 65%,
+    #38bdf8 80%,
+    #1d4ed8 92%,
+    #0a1f5c 100%
+  );
+  background-size: 260% 260%;
+  animation: rainbowFlow 9s ease-in-out infinite;
+}
+
+.rainbow-vivid-fast {
+  background: linear-gradient(
+    115deg,
+    #0f2e7a 0%,
+    #1d4ed8 30%,
+    #0ea5e9 58%,
+    #38bdf8 78%,
+    #2563eb 100%
+  );
+  background-size: 280% 280%;
+  animation: rainbowFlow 6s ease-in-out infinite;
+}
+
+/* Clean high-contrast deep cobalt gradient border shell around crisp white paper */
+.rainbow-frame {
+  position: relative;
+  padding: 2.5px;
+  border-radius: 1.5rem;
+  background: linear-gradient(
+    125deg,
+    #0f2e7a 0%,
+    #1d4ed8 32%,
+    #0ea5e9 58%,
+    #2563eb 80%,
+    #0f2e7a 100%
+  );
+  background-size: 240% 240%;
+  animation: rainbowFlow 11s ease-in-out infinite;
+  box-shadow:
+    0 14px 34px -14px rgba(15, 46, 122, 0.24),
+    0 4px 12px -4px rgba(37, 99, 235, 0.14);
+}
+
+.rainbow-frame-subtle {
+  position: relative;
+  padding: 1.5px;
+  border-radius: 1.25rem;
+  background: linear-gradient(
+    125deg,
+    rgba(15, 46, 122, 0.7),
+    rgba(37, 99, 235, 0.65),
+    rgba(14, 165, 233, 0.6),
+    rgba(29, 78, 216, 0.7)
+  );
+  background-size: 240% 240%;
+  animation: rainbowFlow 12s ease-in-out infinite;
+}
+
+.rainbow-text {
+  background: linear-gradient(
+    90deg,
+    #0f2e7a 0%,
+    #1d4ed8 42%,
+    #0284c7 75%,
+    #0f2e7a 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: rainbowFlow 10s ease-in-out infinite;
+}
+
+/* Crisp white sketchnote cards with cobalt contour */
+.sketch-card {
+  background-color: #ffffff;
+  border: 1.5px solid rgba(15, 46, 122, 0.15);
+  border-radius: 1.25rem;
+  box-shadow:
+    0 5px 0 rgba(15, 46, 122, 0.08),
+    0 10px 24px -12px rgba(15, 46, 122, 0.14);
+}
+
+.sketch-dashed {
+  border: 2px dashed rgba(22, 64, 166, 0.28);
+  border-radius: 1.125rem;
+}
+
+/* Warm sticky note pasted explanation panel (harmonious contrast against cobalt + white) */
+.sticky-note {
+  position: relative;
+  background: linear-gradient(180deg, #fffdf4 0%, #fef9e3 100%);
+  border: 1.5px solid #e9d17b;
+  border-radius: 1.25rem;
+  box-shadow:
+    0 10px 26px -12px rgba(15, 46, 122, 0.14),
+    0 3px 0 rgba(217, 179, 64, 0.3);
+}
+
+.sticky-note-tape {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-1.8deg);
+  width: 96px;
+  height: 22px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, rgba(22, 64, 166, 0.42), rgba(14, 165, 233, 0.42));
+  border: 1px dashed rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(2px);
+}
+
+/* Ruled notebook lines for essay writing & study tips */
+.notebook-ruled {
+  background-color: #ffffff;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 31px,
+    rgba(22, 64, 166, 0.13) 31px,
+    rgba(22, 64, 166, 0.13) 32px
+  );
+  line-height: 32px;
+}
+
+/* Bouncy playful tactile buttons */
+.btn-bouncy {
+  transition:
+    transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 150ms ease,
+    border-color 150ms ease,
+    opacity 150ms ease;
+  will-change: transform;
+}
+
+.btn-bouncy:hover:not(:disabled) {
+  transform: translateY(-2.5px) scale(1.015);
+}
+
+.btn-bouncy:active:not(:disabled) {
+  transform: translateY(1.5px) scale(0.975);
+}
+
+/* Primary CTA: Deep Cobalt Blue */
+.btn-orange-primary,
+.btn-cobalt-primary {
+  background-color: #1640a6;
+  color: #ffffff;
+  border: 1.5px solid #0f2e7a;
+  box-shadow: 0 4px 0 #0a1f5c, 0 8px 18px -6px rgba(15, 46, 122, 0.46);
+}
+
+.btn-orange-primary:hover:not(:disabled),
+.btn-cobalt-primary:hover:not(:disabled) {
+  background-color: #103287;
+  box-shadow: 0 6px 0 #0a1f5c, 0 12px 24px -6px rgba(15, 46, 122, 0.54);
+}
+
+.btn-orange-primary:active:not(:disabled),
+.btn-cobalt-primary:active:not(:disabled) {
+  box-shadow: 0 1.5px 0 #0a1f5c;
+}
+
+.btn-orange-primary:disabled,
+.btn-cobalt-primary:disabled {
+  background-color: #e2e8f0;
+  color: #94a3b8;
+  border-color: #cbd5e1;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+/* Secondary Solid CTA: Crisp Deep Navy-Cobalt / Azure */
+.btn-teal-primary {
+  background-color: #0f2e7a;
+  color: #ffffff;
+  border: 1.5px solid #0a1f5c;
+  box-shadow: 0 4px 0 #071642, 0 8px 18px -6px rgba(15, 46, 122, 0.42);
+}
+
+.btn-teal-primary:hover:not(:disabled) {
+  background-color: #153a96;
+  box-shadow: 0 6px 0 #071642, 0 12px 24px -6px rgba(15, 46, 122, 0.48);
+}
+
+.btn-teal-primary:active:not(:disabled) {
+  box-shadow: 0 1.5px 0 #071642;
+}
+
+/* Chill ambient floating motion (compositor-only) */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) rotate(3deg);
+  }
+}
+
+@keyframes floatGentleReverse {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(8px, 12px, 0) rotate(-4deg);
+  }
+}
+
+@keyframes auraDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.38;
+  }
+  50% {
+    transform: translate3d(28px, -20px, 0) scale(1.08);
+    opacity: 0.54;
+  }
+}
+
+@keyframes mascotBob {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -7px, 0);
+  }
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 8.5s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: floatGentleReverse 10.5s ease-in-out infinite;
+}
+
+.animate-aura {
+  animation: auraDrift 16s ease-in-out infinite;
+}
+
+.animate-mascot-bob {
+  animation: mascotBob 4s ease-in-out infinite;
+}
+
+.animate-pop-in {
+  animation: popIn 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.motion-paused .animate-float-slow,
+.motion-paused .animate-float-reverse,
+.motion-paused .animate-aura,
+.motion-paused .animate-mascot-bob {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rainbow-vivid,
+  .rainbow-vivid-fast,
+  .rainbow-frame,
+  .rainbow-frame-subtle,
+  .rainbow-text,
+  .animate-float-slow,
+  .animate-float-reverse,
+  .animate-aura,
+  .animate-mascot-bob,
+  .animate-pop-in {
+    animation: none !important;
+  }
+  .btn-bouncy {
+    transition: none !important;
+  }
+}
+
+/* Crisp tabular numerals */
+.num-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Print only the certificate nicely */
+@media print {
+  body {
+    background: #ffffff !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-certificate-sheet {
+    box-shadow: none !important;
+    margin: 0 auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    page-break-inside: avoid;
+  }
+}
